@@ -1,0 +1,12 @@
+## hints
+
+see https://zmk.dev/docs/development/local-toolchain/build-flash?build-opts=onboardMcu
+
+cd app
+
+# custom build dir (-d)
+# custom zmk-config:
+west build -d "build/splitkb_aurora_corne_left" -b nice_nano_v2 -- \
+	-DSHIELD="splitkb_aurora_corne_left" \
+	-DZMK_CONFIG="$HOME/git/zmk-config"
+# generates: build/splitkb_aurora_corne_left/zephyr/zmk.uf2
