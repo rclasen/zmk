@@ -14,7 +14,9 @@ flash(){
 	local half="$1"
 
 	while : ; do
-		read -r -p "hit enter to flash $half ($dev):"
+		echo "# $half:"
+		echo '# double-tap separate reset button'
+		read -r -p "hit enter to flash ($dev):"
 
 		sudo mount "$dev" "$mnt" -ouid=$EUID || continue
 		cp "build/splitkb_aurora_corne_$half/zephyr/zmk.uf2" \
@@ -38,6 +40,7 @@ done
 
 for half in "${halves[@]}"; do
 	echo "# $half:"
+	echo '# double-tap separate reset button'
 	echo " sudo mount '$dev' '$mnt' -ouid=$EUID"
 	echo " cp app/build/splitkb_aurora_corne_$half/zephyr/zmk.uf2 '$mnt'"
 	echo " sudo umount '$mnt'"
